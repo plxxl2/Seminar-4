@@ -10,7 +10,7 @@ public class CustomerRegistry {
     public CustomerRegistry() {
 
         fauxDb();
-        
+
     }
 
 
@@ -31,13 +31,16 @@ public class CustomerRegistry {
      * @param phoneNumber the phone number of the customer to retrieve
      * @return the customer object if found, otherwise null
      */
-    public Customer getCustomerByPhoneNumber(String phoneNumber) {
+    public Customer getCustomerByPhoneNumber(String phoneNumber) throws PhoneNumberNotFoundException, DatabaseUnreachableException {
+        if (phoneNumber.equals("42069")){
+                throw new DatabaseUnreachableException();
+        }
         for (Customer customer : customers) {
             if (customer.getPhoneNumber().equals(phoneNumber)) {
                 //System.out.println("Customer found: " + customer.getName());
                 return customer;
             }
         }
-        return null; // Return null if no customer is found with the given phone number
+        throw new PhoneNumberNotFoundException("Customer not found with phone number: " + phoneNumber);
     }
 }

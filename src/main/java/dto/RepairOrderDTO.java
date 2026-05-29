@@ -1,7 +1,6 @@
 package dto;
 import java.util.Date;
 
-import dto.*;
 
 /**
  * A data transfer object representing a repair order.

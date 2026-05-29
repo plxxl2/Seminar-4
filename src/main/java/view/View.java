@@ -2,7 +2,7 @@ package view;
 
 import java.util.*;
 import controller.Controller;
-
+import controller.NoCustomerFoundException;
 import dto.*;
 import dto.RepairOrderDTO.Status;
 
@@ -41,15 +41,23 @@ public class View {
     public void hardcodedTest() {
         System.out.println("Receptionist greets Customer and asks for phone number, is given \"123\".");
         System.out.println("Receptionist searches for customer information with the given phone number.");
-        CustomerDTO customer = controller.getCustomerInfo("123");
-        System.out.println("Customer name: " + customer.getName());
-        System.out.println("Customer phone number: " + customer.getPhoneNumber());
-        System.out.println("Customer email: " + customer.getEmail());
-
-        ArrayList<BikeDTO> bikes = (ArrayList<BikeDTO>) customer.getBikes();
-        for (BikeDTO bike : bikes) {
-            System.out.println("Bike: " + bike.getBrand() + " " + bike.getModel() + " SN: " + bike.getSerialNumber());
+        try{
+            CustomerDTO customer = controller.getCustomerInfo("42069");
+            System.out.println("Customer name: " + customer.getName());
+            System.out.println("Customer phone number: " + customer.getPhoneNumber());
+            System.out.println("Customer email: " + customer.getEmail());
+            ArrayList<BikeDTO> bikes = (ArrayList<BikeDTO>) customer.getBikes();
+            for (BikeDTO bike : bikes) {
+                System.out.println("Bike: " + bike.getBrand() + " " + bike.getModel() + " SN: " + bike.getSerialNumber());
+            }
+        } catch (NoCustomerFoundException e) {
+            System.out.println(e.getMessage());
+            return;
         }
+        
+        
+
+
 
         
         System.out.println("Customer confirms information is correct.");

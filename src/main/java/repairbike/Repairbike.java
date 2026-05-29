@@ -4,6 +4,8 @@ import view.View;
 import controller.Controller;
 import model.RepairOrderRegistry;
 import model.CustomerRegistry;
+import logger.*;
+
 public class Repairbike {
 
 
@@ -15,13 +17,14 @@ public class Repairbike {
      */
     public static void main(String[] args) {
         //System.out.println("Hello world!");
-
+        Logger myLogger = new FileLogger();
         CustomerRegistry customerRegistry = new CustomerRegistry();
 
         
         RepairOrderRegistry repairOrderRegistry = new RepairOrderRegistry();
 
         Controller controller = new Controller(customerRegistry, repairOrderRegistry);
+        controller.setLogger(myLogger);
         View view = new View(controller);
 
         view.hardcodedTest();

@@ -6,13 +6,14 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.AfterEach;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import model.Customer;
 import model.CustomerRegistry;
+import model.DatabaseUnreachableException;
+import model.PhoneNumberNotFoundException;
 
 public class CustomerRegistryTest {
 
@@ -29,7 +30,7 @@ public class CustomerRegistryTest {
 
 
     @Test
-    public void testGetCustomerByPhoneNumber() {
+    public void testGetCustomerByPhoneNumber() throws PhoneNumberNotFoundException, DatabaseUnreachableException {
         Customer customer = customerRegistry.getCustomerByPhoneNumber("0701234567");
 
         assertNotNull(customer, "Customer should not be null when a valid phone number is provided.");
@@ -38,7 +39,7 @@ public class CustomerRegistryTest {
     }
 
     @Test
-    public void testGetCustomerByPhoneNumberNonExistent() {
+    public void testGetCustomerByPhoneNumberNonExistent() throws PhoneNumberNotFoundException, DatabaseUnreachableException {
         Customer customer = customerRegistry.getCustomerByPhoneNumber("0000000000");
         assertNull(customer, "Customer should be null when a non-existent phone number is provided.");
     }

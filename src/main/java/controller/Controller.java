@@ -1,9 +1,12 @@
 package controller;
 
+import java.util.Date;
+
 import dto.*;
 import dto.RepairOrderDTO.Status;
 import integration.Printer;
 import model.*;
+import logger.*;
 
 /**
  * The Controller class serves as the intermediary between the view and the model in the application. 
@@ -15,10 +18,15 @@ public class Controller {
     private RepairOrderRegistry repairOrderRegistry;
     private RepairOrder fetchedRepairOrder;
     private Customer fetchedCustomer;
+    private Logger logger;
     
     public Controller(CustomerRegistry customerRegistry, RepairOrderRegistry repairOrderRegistry) {
         this.customerRegistry = customerRegistry;
         this.repairOrderRegistry = repairOrderRegistry;
+    }
+
+    public void setLogger(Logger logger){
+        this.logger = logger;
     }
 
     /**
@@ -26,10 +34,21 @@ public class Controller {
      * 
      * @param phoneNumber the phone number of the customer whose information is to be fetched.
      * @return a CustomerDTO object containing the information of the fetched customer.
+     * @throws NoCustomerFoundException 
      */
-    public CustomerDTO getCustomerInfo(String phoneNumber) {
-        fetchedCustomer = customerRegistry.getCustomerByPhoneNumber(phoneNumber);
-        return fetchedCustomer.toDTO();
+    public CustomerDTO getCustomerInfo(String phoneNumber) throws NoCustomerFoundException {
+        try{
+            fetchedCustomer = customerRegistry.getCustomerByPhoneNumber(phoneNumber);
+            return fetchedCustomer.toDTO();
+        } catch (PhoneNumberNotFoundException e) {
+            System.out.println(e.getMessage());
+            logger.log(new Date() + ": " + e.getMessage());
+            throw new NoCustomerFoundException();
+        } catch (DatabaseUnreachableException f){
+            System.out.println(f.getMessage());
+            logger.log(new Date() + ": " + f.getMessage());
+            throw new NoCustomerFoundException();
+        }
     }
 
     /**
