@@ -1,0 +1,16 @@
+repairbike\Repairbike.class
+model\CustomerRegistry.class
+controller\Controller.class
+view\View$State.class
+model\RepairOrder.class
+view\View.class
+model\RepairOrderRegistry.class
+dto\BikeDTO.class
+dto\RepairOrderDTO$Status.class
+integration\Printer.class
+dto\DiagnosticReportDTO.class
+model\Bike.class
+dto\RepairOrderDTO.class
+view\View$Role.class
+dto\CustomerDTO.class
+model\Customer.class
