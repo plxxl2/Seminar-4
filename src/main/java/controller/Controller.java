@@ -43,13 +43,13 @@ public class Controller {
             fetchedCustomer = customerRegistry.getCustomerByPhoneNumber(phoneNumber);
             return fetchedCustomer.toDTO();
         } catch (PhoneNumberNotFoundException exc) {
-            System.out.println(exc.getMessage());
+            //System.out.println(exc.getMessage());
             logger.log(new Date() + ": " + exc.getMessage());
-            throw new NoCustomerFoundException();
+            throw new NoCustomerFoundException(exc.getMessage());
         } catch (DatabaseUnreachableException exc){
-            System.out.println(exc.getMessage());
+            //System.out.println(exc.getMessage());
             logger.log(new Date() + ": " + exc.getMessage());
-            throw new NoCustomerFoundException();
+            throw new NoCustomerFoundException(exc.getMessage());
         } catch (Exception exc){
             System.out.println("Unhandled Exception Occured");
             logger.log(new Date() + ": UNHANDLED EXCEPTION TYPE " + exc.getClass() + " Message: " +exc.getMessage());
