@@ -5,7 +5,7 @@ import controller.Controller;
 import controller.NoCustomerFoundException;
 import dto.*;
 import dto.RepairOrderDTO.Status;
-
+import logger.*;
 /**
  * A class representing the view for the repair shop management system.
 
@@ -27,12 +27,20 @@ public class View {
     static State state = State.ChooseRole;
     Controller controller;
 
+    private Logger logger;
+
+
+
     public View(Controller controller) {
         this.controller = controller;
         myScanner = new Scanner(System.in);
         //System.out.println("View created");
 
 
+    }
+
+    public void setLogger(Logger logger){
+        this.logger = logger;
     }
 
     /**
@@ -42,7 +50,7 @@ public class View {
         System.out.println("Receptionist greets Customer and asks for phone number, is given \"123\".");
         System.out.println("Receptionist searches for customer information with the given phone number.");
         try{
-            CustomerDTO customer = controller.getCustomerInfo("42069");
+            CustomerDTO customer = controller.getCustomerInfo("1234");
             System.out.println("Customer name: " + customer.getName());
             System.out.println("Customer phone number: " + customer.getPhoneNumber());
             System.out.println("Customer email: " + customer.getEmail());
@@ -50,9 +58,13 @@ public class View {
             for (BikeDTO bike : bikes) {
                 System.out.println("Bike: " + bike.getBrand() + " " + bike.getModel() + " SN: " + bike.getSerialNumber());
             }
-        } catch (NoCustomerFoundException e) {
-            System.out.println(e.getMessage());
+        } catch (NoCustomerFoundException exc) {
+            System.out.println(exc.getMessage());
+            logger.log(new Date() + ": "+ exc.getMessage());
             return;
+        } catch (Exception exc){
+            exc.printStackTrace();
+            logger.log(new Date() + ": " + exc.getMessage());
         }
         
         

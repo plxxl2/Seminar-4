@@ -26,7 +26,8 @@ public class Repairbike {
         Controller controller = new Controller(customerRegistry, repairOrderRegistry);
         controller.setLogger(myLogger);
         View view = new View(controller);
-
+        
+        view.setLogger(myLogger);
         view.hardcodedTest();
         
     }

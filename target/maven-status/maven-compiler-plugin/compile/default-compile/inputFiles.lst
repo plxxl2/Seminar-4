@@ -1,13 +1,19 @@
-C:\Users\Andreas\Documents\GitHub\Seminar 3\src\main\java\controller\Controller.java
-C:\Users\Andreas\Documents\GitHub\Seminar 3\src\main\java\dto\BikeDTO.java
-C:\Users\Andreas\Documents\GitHub\Seminar 3\src\main\java\dto\CustomerDTO.java
-C:\Users\Andreas\Documents\GitHub\Seminar 3\src\main\java\dto\DiagnosticReportDTO.java
-C:\Users\Andreas\Documents\GitHub\Seminar 3\src\main\java\dto\RepairOrderDTO.java
-C:\Users\Andreas\Documents\GitHub\Seminar 3\src\main\java\integration\Printer.java
-C:\Users\Andreas\Documents\GitHub\Seminar 3\src\main\java\model\Bike.java
-C:\Users\Andreas\Documents\GitHub\Seminar 3\src\main\java\model\Customer.java
-C:\Users\Andreas\Documents\GitHub\Seminar 3\src\main\java\model\CustomerRegistry.java
-C:\Users\Andreas\Documents\GitHub\Seminar 3\src\main\java\model\RepairOrder.java
-C:\Users\Andreas\Documents\GitHub\Seminar 3\src\main\java\model\RepairOrderRegistry.java
-C:\Users\Andreas\Documents\GitHub\Seminar 3\src\main\java\repairbike\Repairbike.java
-C:\Users\Andreas\Documents\GitHub\Seminar 3\src\main\java\view\View.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\controller\Controller.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\controller\NoCustomerFoundException.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\dto\BikeDTO.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\dto\CustomerDTO.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\dto\DiagnosticReportDTO.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\dto\RepairOrderDTO.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\integration\Printer.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\logger\ConsoleLogger.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\logger\FileLogger.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\logger\Logger.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\model\Bike.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\model\Customer.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\model\CustomerRegistry.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\model\DatabaseUnreachableException.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\model\PhoneNumberNotFoundException.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\model\RepairOrder.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\model\RepairOrderRegistry.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\repairbike\Repairbike.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\view\View.java

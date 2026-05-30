@@ -28,8 +28,10 @@ public class CustomerRegistry {
     /**
      * Retrieves a customer object based on their phone number.
      *
-     * @param phoneNumber the phone number of the customer to retrieve
-     * @return the customer object if found, otherwise null
+     * @param phoneNumber the phone number of the customer to retrieve.
+     * @return the customer object if found, otherwise null.
+     * @throws PhoneNumberNotFoundException if no costumer with a matching found number can be found.
+     * @throws DatabaseUnreachableException if the database cannot be reached, (in test scenario if phone number is equal to specific hardcoded number).
      */
     public Customer getCustomerByPhoneNumber(String phoneNumber) throws PhoneNumberNotFoundException, DatabaseUnreachableException {
         if (phoneNumber.equals("42069")){
@@ -41,6 +43,6 @@ public class CustomerRegistry {
                 return customer;
             }
         }
-        throw new PhoneNumberNotFoundException("Customer not found with phone number: " + phoneNumber);
+        throw new PhoneNumberNotFoundException(phoneNumber);
     }
 }

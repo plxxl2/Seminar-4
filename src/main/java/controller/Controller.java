@@ -34,19 +34,19 @@ public class Controller {
      * 
      * @param phoneNumber the phone number of the customer whose information is to be fetched.
      * @return a CustomerDTO object containing the information of the fetched customer.
-     * @throws NoCustomerFoundException 
+     * @throws NoCustomerFoundException if no customer can be retrieved.
      */
     public CustomerDTO getCustomerInfo(String phoneNumber) throws NoCustomerFoundException {
         try{
             fetchedCustomer = customerRegistry.getCustomerByPhoneNumber(phoneNumber);
             return fetchedCustomer.toDTO();
-        } catch (PhoneNumberNotFoundException e) {
-            System.out.println(e.getMessage());
-            logger.log(new Date() + ": " + e.getMessage());
+        } catch (PhoneNumberNotFoundException exc) {
+            System.out.println(exc.getMessage());
+            logger.log(new Date() + ": " + exc.getMessage());
             throw new NoCustomerFoundException();
-        } catch (DatabaseUnreachableException f){
-            System.out.println(f.getMessage());
-            logger.log(new Date() + ": " + f.getMessage());
+        } catch (DatabaseUnreachableException exc){
+            System.out.println(exc.getMessage());
+            logger.log(new Date() + ": " + exc.getMessage());
             throw new NoCustomerFoundException();
         }
     }
