@@ -8,6 +8,7 @@ C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\integration\Printer.ja
 C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\logger\ConsoleLogger.java
 C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\logger\FileLogger.java
 C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\logger\Logger.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\logger\RepairOrderLogger.java
 C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\model\Bike.java
 C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\model\Customer.java
 C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\model\CustomerRegistry.java
@@ -15,5 +16,7 @@ C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\model\DatabaseUnreacha
 C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\model\PhoneNumberNotFoundException.java
 C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\model\RepairOrder.java
 C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\model\RepairOrderRegistry.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\observer\RepairOrderObserver.java
 C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\repairbike\Repairbike.java
+C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\view\RepairOrderView.java
 C:\Users\Andreas\Documents\GitHub\Seminar-4\src\main\java\view\View.java

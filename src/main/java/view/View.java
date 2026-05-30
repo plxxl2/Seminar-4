@@ -90,7 +90,7 @@ public class View {
         DiagnosticReportDTO diagnosticReport = new DiagnosticReportDTO("The front wheel is missing, mount new front wheel", 7999, 3);
         controller.addDiagnosticReport(techRepairOrder.getId(), diagnosticReport);
 
-        System.out.println("Receptionist recives updated repair order.");
+        System.out.println("Receptionist receives updated repair order.");
         RepairOrderDTO updatedRepairOrder = controller.getRepairOrderById(1);
         System.out.println("The updated repair order with ID: " + updatedRepairOrder.getId() + " for bike: " + updatedRepairOrder.getBike().getBrand() + " " + updatedRepairOrder.getBike().getModel() + " with description: \"" + updatedRepairOrder.getDescription() + "\"");
         System.out.println("Diagnostic report: \"" + updatedRepairOrder.getDiagnosticReport().getDescription() + "\" with cost: " + updatedRepairOrder.getDiagnosticReport().getCost());

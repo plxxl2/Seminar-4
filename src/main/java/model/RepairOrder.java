@@ -74,14 +74,7 @@ public class RepairOrder {
         setStatus(Status.Diagonised);
     }
 
-    /**
-     * notifies Observers of the information of repair order
-     */
-    private void notifyObservers(){
-        for (RepairOrderObserver obs : repairOrderObservers){
-            obs.repairOrderUpdated(this.toDTO());
-        }
-    }
+
 
     /**
      * adds a repairorderobserver to notify
@@ -110,19 +103,24 @@ public class RepairOrder {
     }
 
     /**
-     * Sets the status of the repair order. If the updated status is "New" or"Diagonosed" , notifies observers. 
-     * (Probably should also notify when status set to  "Accepted" or "Complete", to notify technichian to start repairs, and to notify customer through receptionist that repair is complete, but these events are outside of Basic Flow)
+     * Sets the status of the repair order and notifies observers that repair order was updated.
      * 
      * @param status the new status of the repair order.
      */
     public void setStatus(Status status) {
         this.status = status;
-        if (this.status == Status.New | this.status == Status.Diagonised){
-                  notifyObservers();
-        }
-  
+        notifyObservers();
     }
 
+    /**
+     * notifies Observers of the information of repair order
+     */
+    private void notifyObservers(){
+        for (RepairOrderObserver obs : repairOrderObservers){
+            obs.repairOrderUpdated(this.toDTO());
+        }
+    }
+    
     /**
      * Returns the customer object associated with the repair order.
      * 

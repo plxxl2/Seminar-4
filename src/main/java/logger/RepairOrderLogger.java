@@ -7,7 +7,9 @@ import java.io.PrintWriter;
 import dto.RepairOrderDTO;
 import observer.RepairOrderObserver;
 
-
+/**
+ * Observer class that writes updated RepairOrders to a file.
+ */
 public class RepairOrderLogger implements RepairOrderObserver {
     private PrintWriter logStream;
 
@@ -20,7 +22,11 @@ public class RepairOrderLogger implements RepairOrderObserver {
         }
     }
 
-
+    /**
+     * Function invoked when a repair order is updated, writes updated repair order information to a log file.
+     * 
+     * @param repairOrderDTo a DTO representing the repair order that was updated.
+     */
     @Override
     public void repairOrderUpdated(RepairOrderDTO repairOrderDTO){
         logStream.println("Repair Order Updated");
@@ -38,6 +44,7 @@ public class RepairOrderLogger implements RepairOrderObserver {
             logStream.println("Cost: " + repairOrderDTO.getDiagnosticReport().getCost()); 
             logStream.println("Estimated Repair time " +  repairOrderDTO.getDiagnosticReport().getWorkDaysRequired() + " days.");
         }
+        logStream.println("-------------------------");
     }
     
 

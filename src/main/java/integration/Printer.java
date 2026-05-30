@@ -28,7 +28,7 @@ public class Printer {
             System.out.println("Cost: " + repairOrderDTO.getDiagnosticReport().getCost()); 
             System.out.println("Repair estimated completion: " + new Date(repairOrderDTO.getDate().getTime() + repairOrderDTO.getDiagnosticReport().getWorkDaysRequired() * 24 * 3600 * 1000)); // Multiply by milliseconds, seconds in an hour, hours in a day
         }
-        
+        System.out.println("-------------------------");
     }
 
 }

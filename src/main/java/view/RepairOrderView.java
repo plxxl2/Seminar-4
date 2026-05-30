@@ -3,9 +3,16 @@ package view;
 import dto.RepairOrderDTO;
 import observer.RepairOrderObserver;
 
+/**
+ * Observer class that prints updated repair orders to System.out
+ */
 public class RepairOrderView implements RepairOrderObserver {
 
-
+    /**
+     * Function invoked when a repair order is updated, prints repair order details to System.out
+     * 
+     * @param repairOrderDTo a DTO representing the repair order that was updated.
+     */
     @Override
     public void repairOrderUpdated(RepairOrderDTO repairOrderDTO){
         System.out.println("Repair Order Updated");
@@ -23,6 +30,7 @@ public class RepairOrderView implements RepairOrderObserver {
             System.out.println("Cost: " + repairOrderDTO.getDiagnosticReport().getCost()); 
             System.out.println("Estimated Repair time " +  repairOrderDTO.getDiagnosticReport().getWorkDaysRequired() + " days.");
         }
+        System.out.println("-------------------------");
     }
 
 }

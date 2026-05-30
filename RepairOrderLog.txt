@@ -67,3 +67,117 @@ Status: Diagonised
 Diagnostic Report: The front wheel is missing, mount new front wheel
 Cost: 7999
 Estimated Repair time 3 days.
+Repair Order Updated
+----- Repair Order Details -----
+Repair Order: 1
+Date: Sat May 30 13:58:01 CEST 2026
+Customer: Ulf Kristersson
+Email: ulf.kristersson@gov.se
+Phone Number: 123
+Bike: Ferrari 296
+Description: The bike has no front wheel
+Status: New
+Repair Order Updated
+----- Repair Order Details -----
+Repair Order: 1
+Date: Sat May 30 13:58:01 CEST 2026
+Customer: Ulf Kristersson
+Email: ulf.kristersson@gov.se
+Phone Number: 123
+Bike: Ferrari 296
+Description: The bike has no front wheel
+Status: Diagonised
+Diagnostic Report: The front wheel is missing, mount new front wheel
+Cost: 7999
+Estimated Repair time 3 days.
+Repair Order Updated
+----- Repair Order Details -----
+Repair Order: 1
+Date: Sat May 30 13:58:01 CEST 2026
+Customer: Ulf Kristersson
+Email: ulf.kristersson@gov.se
+Phone Number: 123
+Bike: Ferrari 296
+Description: The bike has no front wheel
+Status: Accepted
+Diagnostic Report: The front wheel is missing, mount new front wheel
+Cost: 7999
+Estimated Repair time 3 days.
+Repair Order Updated
+----- Repair Order Details -----
+Repair Order: 1
+Date: Sat May 30 13:59:00 CEST 2026
+Customer: Ulf Kristersson
+Email: ulf.kristersson@gov.se
+Phone Number: 123
+Bike: Ferrari 296
+Description: The bike has no front wheel
+Status: New
+-------------------------
+Repair Order Updated
+----- Repair Order Details -----
+Repair Order: 1
+Date: Sat May 30 13:59:00 CEST 2026
+Customer: Ulf Kristersson
+Email: ulf.kristersson@gov.se
+Phone Number: 123
+Bike: Ferrari 296
+Description: The bike has no front wheel
+Status: Diagonised
+Diagnostic Report: The front wheel is missing, mount new front wheel
+Cost: 7999
+Estimated Repair time 3 days.
+-------------------------
+Repair Order Updated
+----- Repair Order Details -----
+Repair Order: 1
+Date: Sat May 30 13:59:00 CEST 2026
+Customer: Ulf Kristersson
+Email: ulf.kristersson@gov.se
+Phone Number: 123
+Bike: Ferrari 296
+Description: The bike has no front wheel
+Status: Accepted
+Diagnostic Report: The front wheel is missing, mount new front wheel
+Cost: 7999
+Estimated Repair time 3 days.
+-------------------------
+Repair Order Updated
+----- Repair Order Details -----
+Repair Order: 1
+Date: Sat May 30 14:01:42 CEST 2026
+Customer: Ulf Kristersson
+Email: ulf.kristersson@gov.se
+Phone Number: 123
+Bike: Ferrari 296
+Description: The bike has no front wheel
+Status: New
+-------------------------
+Repair Order Updated
+----- Repair Order Details -----
+Repair Order: 1
+Date: Sat May 30 14:01:42 CEST 2026
+Customer: Ulf Kristersson
+Email: ulf.kristersson@gov.se
+Phone Number: 123
+Bike: Ferrari 296
+Description: The bike has no front wheel
+Status: Diagonised
+Diagnostic Report: The front wheel is missing, mount new front wheel
+Cost: 7999
+Estimated Repair time 3 days.
+-------------------------
+Repair Order Updated
+----- Repair Order Details -----
+Repair Order: 1
+Date: Sat May 30 14:01:42 CEST 2026
+Customer: Ulf Kristersson
+Email: ulf.kristersson@gov.se
+Phone Number: 123
+Bike: Ferrari 296
+Description: The bike has no front wheel
+Status: Accepted
+Diagnostic Report: The front wheel is missing, mount new front wheel
+Cost: 7999
+Estimated Repair time 3 days.
+-------------------------

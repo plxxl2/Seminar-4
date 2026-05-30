@@ -30,6 +30,10 @@ public class Controller {
         this.repairOrderRegistry = repairOrderRegistry;
     }
 
+    /**
+     * Sets exception logger for this class.
+     * @param logger the new logger.
+     */
     public void setLogger(Logger logger){
         this.logger = logger;
     }
@@ -61,12 +65,16 @@ public class Controller {
         }
     }
     
+    /**
+     * adds a repair order observer to the list of observers
+     * @param obs the observer to be added.
+     */
     public void addRepairOrderObserver(RepairOrderObserver obs){
         repairOrderObservers.add(obs);
     }
 
     /**
-     * Creates a new repair order for the currently fetched customer and returns it as a RepairOrderDTO object.
+     * Creates a new repair order for the currently fetched customer, adds all repairorder observers to the newly created repair order, and sets the status to "New" and returns it as a RepairOrderDTO object.
      * 
      * 
      * @param bikeIndex the index of the bike in the customers list of bikes for which to create a repair order.

@@ -57,7 +57,7 @@ public class CustomerRegistryTest {
         try{
             Customer customer = customerRegistry.getCustomerByPhoneNumber(phoneNumber);
         } catch (PhoneNumberNotFoundException exc){
-            assertEquals("No customer found with phone number: " + phoneNumber, exc.getMessage(), "Wrong message" );
+            assertEquals("No customer exists with phone number: " + phoneNumber, exc.getMessage(), "Wrong message" );
         } catch (Exception exc){
             assertTrue(false,"Unexpected exception occured.");
         }

@@ -55,7 +55,7 @@ public class ControllerExceptionTest {
         try{
             CustomerDTO customerDTO = controller.getCustomerInfo(phoneNumber);
         } catch (NoCustomerFoundException exc){
-            assertEquals("Customer could not be found.", exc.getMessage(), "Wrong message" );
+            assertEquals("Customer could not be found. No customer exists with phone number: 1234", exc.getMessage(), "Wrong message" );
             
         } catch (Exception exc){
             assertTrue(false,"Unexpected exception occured. Exception Type: " + exc.getClass());
@@ -69,7 +69,7 @@ public class ControllerExceptionTest {
         try{
             CustomerDTO customerDTO = controller.getCustomerInfo(phoneNumber);
         } catch (NoCustomerFoundException exc){
-            assertEquals("Customer could not be found.", exc.getMessage(), "Wrong message" );
+            assertEquals("Customer could not be found. Database could not be reached.", exc.getMessage(), "Wrong message" );
             
         } catch (Exception exc){
             assertTrue(false,"Unexpected exception occured. Exception Type: " + exc.getClass());
