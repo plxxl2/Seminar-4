@@ -65,7 +65,7 @@ public class View {
             logger.log(new Date() + ": "+ exc.getMessage());
             return;
         } catch (Exception exc){
-            System.out.println("Unexpected error occured.");
+            System.out.println("Unexpected exception occured.");
             exc.printStackTrace();
             logger.log(new Date() + ": " + exc.getMessage());
         }
