@@ -1,7 +1,7 @@
 package repairbike;
 
-import view.View;
-import controller.Controller;
+import view.*;
+import controller.*;
 import model.RepairOrderRegistry;
 import model.CustomerRegistry;
 import logger.*;
@@ -25,8 +25,13 @@ public class Repairbike {
 
         Controller controller = new Controller(customerRegistry, repairOrderRegistry);
         controller.setLogger(myLogger);
+        RepairOrderView repairOrderView = new RepairOrderView();
+        RepairOrderLogger repairOrderLogger = new RepairOrderLogger();
+        controller.addRepairOrderObserver(repairOrderView);
+        controller.addRepairOrderObserver(repairOrderLogger);
         View view = new View(controller);
         
+
         view.setLogger(myLogger);
         view.hardcodedTest();
         

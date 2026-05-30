@@ -47,7 +47,7 @@ public class View {
      * A hardcoded test method that simulates the basic flow outlined in the repair shop scenario.
      */
     public void hardcodedTest() {
-        String phoneNumber = "1234"
+        String phoneNumber = "123"
 ;
         System.out.println("Receptionist greets Customer and asks for phone number, is given \""+ phoneNumber + "\".");
         System.out.println("Receptionist searches for customer information with the given phone number.");

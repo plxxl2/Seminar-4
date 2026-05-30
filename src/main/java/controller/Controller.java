@@ -1,12 +1,15 @@
 package controller;
 
 import java.rmi.UnexpectedException;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 import dto.*;
 import dto.RepairOrderDTO.Status;
 import integration.Printer;
 import model.*;
+import observer.RepairOrderObserver;
 import logger.*;
 
 /**
@@ -20,6 +23,7 @@ public class Controller {
     private RepairOrder fetchedRepairOrder;
     private Customer fetchedCustomer;
     private Logger logger;
+    private List<RepairOrderObserver> repairOrderObservers = new ArrayList<>();
     
     public Controller(CustomerRegistry customerRegistry, RepairOrderRegistry repairOrderRegistry) {
         this.customerRegistry = customerRegistry;
@@ -56,6 +60,10 @@ public class Controller {
             throw new UnexpectedException("Unhandled Exception type " + exc.getClass(), exc);
         }
     }
+    
+    public void addRepairOrderObserver(RepairOrderObserver obs){
+        repairOrderObservers.add(obs);
+    }
 
     /**
      * Creates a new repair order for the currently fetched customer and returns it as a RepairOrderDTO object.
@@ -67,7 +75,11 @@ public class Controller {
      */
     public RepairOrderDTO createRepairOrder(int bikeIndex, String description) {
         RepairOrder repairOrder = repairOrderRegistry.createRepairOrder(fetchedCustomer.getBikes().get(bikeIndex), description, fetchedCustomer);
-        return repairOrder.convertToDTO();
+        for (RepairOrderObserver obs : repairOrderObservers){
+            repairOrder.addRepairOrderObserver(obs);
+        }
+        repairOrder.setStatus(Status.New);
+        return repairOrder.toDTO();
     }
 
     /**
@@ -98,7 +110,7 @@ public class Controller {
      */
     public RepairOrderDTO getRepairOrderById(int id) {
         fetchedRepairOrder = repairOrderRegistry.getRepairOrderById(id);
-        return fetchedRepairOrder.convertToDTO();
+        return fetchedRepairOrder.toDTO();
     }
     /**
      * Updates the status of a repair order to the provided status.
@@ -120,7 +132,7 @@ public class Controller {
     public RepairOrderDTO updateRepairOrderStatus(RepairOrderDTO repairOrderDTO, Status status) {
         RepairOrder ro = repairOrderRegistry.getRepairOrderById(repairOrderDTO.getId());
         ro.setStatus(status);
-        return ro.convertToDTO();
+        return ro.toDTO();
     }
 
     /**

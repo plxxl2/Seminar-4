@@ -5,7 +5,7 @@ package model;
  */
 public class PhoneNumberNotFoundException extends Exception {
     public PhoneNumberNotFoundException(String message) {
-        super("No customer found with phone number: " + message);
+        super("No customer exists with phone number: " + message);
     }
 
 }

@@ -22,10 +22,13 @@ public class Printer {
         System.out.println("Phone Number: " + repairOrderDTO.getCustomer().getPhoneNumber());
         System.out.println("Bike: " + repairOrderDTO.getBike().getBrand() + " " + repairOrderDTO.getBike().getModel());
         System.out.println("Description: " + repairOrderDTO.getDescription());
-        System.out.println("Diagnostic Report: " + repairOrderDTO.getDiagnosticReport().getDescription());
-        System.out.println("Cost: " + repairOrderDTO.getDiagnosticReport().getCost()); 
         System.out.println("Status: " + repairOrderDTO.getStatus());
-        System.out.println("Repair estimated completion: " + new Date(repairOrderDTO.getDate().getTime() + repairOrderDTO.getDiagnosticReport().getWorkDaysRequired() * 24 * 3600 * 1000)); // Multiply by milliseconds, seconds in an hour, hours in a day
+        if (repairOrderDTO.getDiagnosticReport() != null){
+            System.out.println("Diagnostic Report: " + repairOrderDTO.getDiagnosticReport().getDescription());
+            System.out.println("Cost: " + repairOrderDTO.getDiagnosticReport().getCost()); 
+            System.out.println("Repair estimated completion: " + new Date(repairOrderDTO.getDate().getTime() + repairOrderDTO.getDiagnosticReport().getWorkDaysRequired() * 24 * 3600 * 1000)); // Multiply by milliseconds, seconds in an hour, hours in a day
+        }
+        
     }
 
 }
