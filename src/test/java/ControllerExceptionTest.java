@@ -55,7 +55,6 @@ public class ControllerExceptionTest {
         try{
             CustomerDTO customerDTO = controller.getCustomerInfo(phoneNumber);
         } catch (NoCustomerFoundException exc){
-            System.out.println("hi");
             assertEquals("Customer could not be found.", exc.getMessage(), "Wrong message" );
             
         } catch (Exception exc){
@@ -63,14 +62,13 @@ public class ControllerExceptionTest {
         }
     }
 
-    
+
     @Test
     public void testNoCustomerFoundUnreachableDatabse() throws NoCustomerFoundException {
         String phoneNumber = "42069";
         try{
             CustomerDTO customerDTO = controller.getCustomerInfo(phoneNumber);
         } catch (NoCustomerFoundException exc){
-            System.out.println("hi");
             assertEquals("Customer could not be found.", exc.getMessage(), "Wrong message" );
             
         } catch (Exception exc){

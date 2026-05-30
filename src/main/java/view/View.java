@@ -47,10 +47,12 @@ public class View {
      * A hardcoded test method that simulates the basic flow outlined in the repair shop scenario.
      */
     public void hardcodedTest() {
-        System.out.println("Receptionist greets Customer and asks for phone number, is given \"123\".");
+        String phoneNumber = "1234"
+;
+        System.out.println("Receptionist greets Customer and asks for phone number, is given \""+ phoneNumber + "\".");
         System.out.println("Receptionist searches for customer information with the given phone number.");
         try{
-            CustomerDTO customer = controller.getCustomerInfo("1234");
+            CustomerDTO customer = controller.getCustomerInfo(phoneNumber);
             System.out.println("Customer name: " + customer.getName());
             System.out.println("Customer phone number: " + customer.getPhoneNumber());
             System.out.println("Customer email: " + customer.getEmail());

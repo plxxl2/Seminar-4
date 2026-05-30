@@ -1,5 +1,6 @@
 package controller;
 
+import java.rmi.UnexpectedException;
 import java.util.Date;
 
 import dto.*;
@@ -35,8 +36,9 @@ public class Controller {
      * @param phoneNumber the phone number of the customer whose information is to be fetched.
      * @return a CustomerDTO object containing the information of the fetched customer.
      * @throws NoCustomerFoundException if no customer can be retrieved.
+     * @throws UnexpectedException if an unhandled exception occurs.
      */
-    public CustomerDTO getCustomerInfo(String phoneNumber) throws NoCustomerFoundException {
+    public CustomerDTO getCustomerInfo(String phoneNumber) throws NoCustomerFoundException, UnexpectedException {
         try{
             fetchedCustomer = customerRegistry.getCustomerByPhoneNumber(phoneNumber);
             return fetchedCustomer.toDTO();
@@ -48,6 +50,10 @@ public class Controller {
             System.out.println(exc.getMessage());
             logger.log(new Date() + ": " + exc.getMessage());
             throw new NoCustomerFoundException();
+        } catch (Exception exc){
+            System.out.println("Unhandled Exception Occured");
+            logger.log(new Date() + ": UNHANDLED EXCEPTION TYPE " + exc.getClass() + " Message: " +exc.getMessage());
+            throw new UnexpectedException("Unhandled Exception type " + exc.getClass(), exc);
         }
     }
 
