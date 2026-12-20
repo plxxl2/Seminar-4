@@ -25,7 +25,10 @@ public class Printer {
         System.out.println("Status: " + repairOrderDTO.getStatus());
         if (repairOrderDTO.getDiagnosticReport() != null){
             System.out.println("Diagnostic Report: " + repairOrderDTO.getDiagnosticReport().getDescription());
-            System.out.println("Cost: " + repairOrderDTO.getDiagnosticReport().getCost()); 
+            for (int i = 0; i < repairOrderDTO.getDiagnosticReport().getRepairTasks().size(); i++) {
+                System.out.println("Repair Task " + (i + 1) + ": " + repairOrderDTO.getDiagnosticReport().getRepairTasks().get(i).getDescription() + " with cost: " + repairOrderDTO.getDiagnosticReport().getRepairTasks().get(i).getCost());
+            }
+            System.out.println("Total Cost: " + repairOrderDTO.getDiagnosticReport().getCost()); 
             System.out.println("Repair estimated completion: " + new Date(repairOrderDTO.getDate().getTime() + repairOrderDTO.getDiagnosticReport().getWorkDaysRequired() * 24 * 3600 * 1000)); // Multiply by milliseconds, seconds in an hour, hours in a day
         }
         System.out.println("-------------------------");

@@ -47,10 +47,14 @@ public class View {
      * A hardcoded test method that simulates the basic flow outlined in the repair shop scenario.
      */
     public void hardcodedTest() {
-        String phoneNumber = "123"
-;
+        // 1. Customer Arrives
+        String phoneNumber = "123"; 
+        // 2. Greet Customer and Ask for Phone Number
+        // 3. Customer Phone Number
         System.out.println("Receptionist greets Customer and asks for phone number, is given \""+ phoneNumber + "\".");
+        // 4. Search for Customer Information
         System.out.println("Receptionist searches for customer information with the given phone number.");
+        // 5. System Searches for Customer Information
         try{
             CustomerDTO customer = controller.getCustomerInfo(phoneNumber);
             System.out.println("Customer name: " + customer.getName());
@@ -69,38 +73,49 @@ public class View {
             exc.printStackTrace();
             logger.log(new Date() + ": " + exc.getMessage());
         }
-        
-        
+        // 6. (Above) System presents Customer Information to Receptionist
 
 
 
-        
+        // 7. Receptionist Confirms Information with Customer
+        // 8. Customer Confirms Information is Correct
         System.out.println("Customer confirms information is correct.");
         int indexOfBike = 0;
+        // 9. Receptionist asks for problem.
         System.out.println("Receptionist creates a repair order for the bike.");
         System.out.println("The description given is: \"The bike has no front wheel\"");
+        // 10. Receptionist enters description.
+        // 11. System creates order.
         RepairOrderDTO newRepairOrder = controller.createRepairOrder(indexOfBike, "The bike has no front wheel");
         System.out.println("Repair order created with ID: " + newRepairOrder.getId() + " for bike: " + newRepairOrder.getBike().getBrand() + " " + newRepairOrder.getBike().getModel() + " with description: \"" + newRepairOrder.getDescription() + "\"");
-        //System.out.println("Receptionist creates ");
+        // 12. Customer waits.
 
+        // 13. Technician retrieves repair order.
         RepairOrderDTO techRepairOrder = controller.getRepairOrderById(1);
+        // 14. System presents repair order.
         System.out.println("Technician retrieves repair order with ID: " + techRepairOrder.getId() + " for bike: " + techRepairOrder.getBike().getBrand() + " " + techRepairOrder.getBike().getModel() + " with description: \"" + techRepairOrder.getDescription() + "\"");
-
+        // 15. Technicaton performs diagnostic.
         System.out.println("Technician adds a diagnostic report to the repair order.");
-        DiagnosticReportDTO diagnosticReport = new DiagnosticReportDTO("The front wheel is missing, mount new front wheel", 7999, 3);
+        // 16. Techniation creates diag report and repair tasks.
+        DiagnosticReportDTO diagnosticReport = new DiagnosticReportDTO("The front wheel is missing", 3);
+        diagnosticReport.addRepairTask("Replace front wheel", 7999);
+        // 17. System updates repair order with diag report.
         controller.addDiagnosticReport(techRepairOrder.getId(), diagnosticReport);
-
+        // 18. Receptionist updates customer with diag report.
         System.out.println("Receptionist receives updated repair order.");
         RepairOrderDTO updatedRepairOrder = controller.getRepairOrderById(1);
         System.out.println("The updated repair order with ID: " + updatedRepairOrder.getId() + " for bike: " + updatedRepairOrder.getBike().getBrand() + " " + updatedRepairOrder.getBike().getModel() + " with description: \"" + updatedRepairOrder.getDescription() + "\"");
-        System.out.println("Diagnostic report: \"" + updatedRepairOrder.getDiagnosticReport().getDescription() + "\" with cost: " + updatedRepairOrder.getDiagnosticReport().getCost());
-
+        System.out.println("Diagnostic report: \"" + updatedRepairOrder.getDiagnosticReport().getDescription() + "\" with  cost: " + updatedRepairOrder.getDiagnosticReport().getCost());
+        // 19. Customer accepts diag report and approves repair order.
         System.out.println("Customer approves the repair order and receptionist updates the status to Accepted.");
+        // 20. Receptionist updates repair order status to Accepted.
         updatedRepairOrder = controller.updateRepairOrderStatus(updatedRepairOrder, Status.Accepted);
         System.out.println("The updated repair order with ID: " + updatedRepairOrder.getId() + " for bike: " + updatedRepairOrder.getBike().getBrand() + " " + updatedRepairOrder.getBike().getModel() + " with description: \"" + updatedRepairOrder.getDescription() + "\" with status: " + updatedRepairOrder.getStatus());
         System.out.println("Receptionist prints the repair order.");
+        // 21. System prints repair order
         controller.printRepairOrder(updatedRepairOrder);
-
+        // 22. Receptionist gives printed repair order to customer.
+        // 23. Customer leaves.
     }
         
 
