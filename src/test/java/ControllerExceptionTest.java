@@ -16,6 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import logger.*;
 
@@ -54,6 +55,7 @@ public class ControllerExceptionTest {
         String phoneNumber = "1234";
         try{
             CustomerDTO customerDTO = controller.getCustomerInfo(phoneNumber);
+            fail("Expected NoCustomerFoundException to be thrown, but no exception was thrown.");
         } catch (NoCustomerFoundException exc){
             assertEquals("Customer could not be found. No customer exists with phone number: 1234", exc.getMessage(), "Wrong message" );
             
@@ -68,6 +70,7 @@ public class ControllerExceptionTest {
         String phoneNumber = "42069";
         try{
             CustomerDTO customerDTO = controller.getCustomerInfo(phoneNumber);
+            fail("Expected NoCustomerFoundException to be thrown, but no exception was thrown.");
         } catch (NoCustomerFoundException exc){
             assertEquals("Customer could not be found. Database could not be reached.", exc.getMessage(), "Wrong message" );
             
